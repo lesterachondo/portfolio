@@ -6,6 +6,7 @@ import jsLogo from '../images/icons/js-logo.png';
 import bootstrapLogo from '../images/icons/bootstrap-logo.png';
 import tailwindLogo from '../images/icons/tailwind-logo.png';
 import reactLogo from '../images/icons/react-logo.png';
+import vueLogo from '../images/icons/vue-logo.svg';
 import jqueryLogo from '../images/icons/jquery-logo.png';
 import codeigniterLogo from '../images/icons/codeigniter-logo.png';
 import laravelLogo from '../images/icons/laravel-logo.png';
@@ -13,6 +14,11 @@ import phpLogo from '../images/icons/php-logo.png';
 import restapiLogo from '../images/icons/restapi-logo.png';
 import twigLogo from '../images/icons/twig-logo.png';
 import mysqlLogo from '../images/icons/mysql-logo.png';
+import postgresqlLogo from '../images/icons/postgresql-logo.svg';
+import aiCodingLogo from '../images/icons/ai-coding-logo.svg';
+import typescriptLogo from '../images/icons/typescript-logo.svg';
+import oracleLogo from '../images/icons/oracle-logo.svg';
+import sqlServerLogo from '../images/icons/sqlserver-logo.svg';
 import rms from '../images/rms.png';
 import rpta from '../images/rpta.png';
 import homeImg from '../images/home-img.png';
@@ -67,11 +73,11 @@ export const about = {
     },
     {
       title: 'Front end',
-      text: 'HTML, CSS, JavaScript, Bootstrap, and React for component-based, maintainable interfaces.',
+      text: 'HTML, CSS, JavaScript, TypeScript, Bootstrap, React, and Vue.js for component-based, maintainable interfaces.',
     },
     {
       title: 'Back end',
-      text: 'PHP, MySQL, and Oracle, with experience connecting client and server in full-stack apps.',
+      text: 'PHP, Laravel, and REST APIs, with experience connecting client and server in full-stack apps.',
     },
     {
       title: 'Mindset',
@@ -108,17 +114,23 @@ export const skills = [
   { name: 'Bootstrap', src: bootstrapLogo, value: 80, category: 'Frontend' },
   { name: 'Tailwind', src: tailwindLogo, value: 30, category: 'Frontend' },
   { name: 'JavaScript', src: jsLogo, value: 70, category: 'Frontend' },
+  { name: 'TypeScript', src: typescriptLogo, value: 40, category: 'Frontend' },
   { name: 'jQuery', src: jqueryLogo, value: 80, category: 'Frontend' },
-  { name: 'React', src: reactLogo, value: 30, category: 'Frontend' },
+  { name: 'React', src: reactLogo, value: 50, category: 'Frontend' },
+  { name: 'Vue.js', src: vueLogo, value: 50, category: 'Frontend' },
   { name: 'PHP', src: phpLogo, value: 80, category: 'Backend' },
   { name: 'CodeIgniter', src: codeigniterLogo, value: 80, category: 'Backend' },
-  { name: 'Laravel', src: laravelLogo, value: 25, category: 'Backend' },
+  { name: 'Laravel', src: laravelLogo, value: 50, category: 'Backend' },
   { name: 'Twig', src: twigLogo, value: 80, category: 'Backend' },
   { name: 'RESTful API', src: restapiLogo, value: 80, category: 'Backend' },
-  { name: 'MySQL', src: mysqlLogo, value: 80, category: 'Backend' },
+  { name: 'MySQL', src: mysqlLogo, value: 80, category: 'Database' },
+  { name: 'PostgreSQL', src: postgresqlLogo, value: 40, category: 'Database' },
+  { name: 'Oracle', src: oracleLogo, value: 20, category: 'Database' },
+  { name: 'SQL Server', src: sqlServerLogo, value: 20, category: 'Database' },
+  { name: 'AI Coding', src: aiCodingLogo, value: 40, category: 'Tools' },
 ];
 
-export const skillCategories = ['All', 'Frontend', 'Backend'];
+export const skillCategories = ['All', 'Frontend', 'Backend', 'Database', 'Tools'];
 
 export const projects = [
   {
