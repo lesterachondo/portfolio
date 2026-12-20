@@ -1,15 +1,8 @@
-import React from 'react'
-import Navbar from '../components/Navbar';
+import React from 'react';
 import Projects from '../components/Projects';
 
-const Portfolio = (props) => {
-  const activeKey = 3;
-  return (
-    <>
-        <Navbar list={props.list} activeKey={activeKey} />
-        <Projects />
-    </>
-  )
-}
+const Portfolio = () => {
+  return <Projects />;
+};
 
-export default Portfolio
+export default Portfolio;

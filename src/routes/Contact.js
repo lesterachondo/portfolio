@@ -1,15 +1,8 @@
-import React from 'react'
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import React from 'react';
+import ContactDetails from '../components/ContactDetails';
 
-const Contact = (props) => {
-  const activeKey = 4;
-  return (
-    <>
-        <Navbar list={props.list} activeKey={activeKey} />
-        <Footer />
-    </>
-  )
-}
+const Contact = () => {
+  return <ContactDetails />;
+};
 
-export default Contact
+export default Contact;

@@ -1,16 +1,8 @@
-import React from 'react'
-import Navbar from '../components/Navbar';
+import React from 'react';
 import Introduction from '../components/Introduction';
 
-const Home = (props) => {
-  const activeKey = 0;
-  return (
-    <>
-        <Navbar list={props.list} activeKey={activeKey} />
-        <Introduction />
-        
-    </>
-  )
-}
+const Home = () => {
+  return <Introduction />;
+};
 
-export default Home
+export default Home;

@@ -1,19 +1,19 @@
-import React from 'react'
-import reactLogo from '../images/icons/react-logo.png'
-import tailwindLogo from '../images/icons/tailwind-logo.png'
+import React from 'react';
+import { profile, stackLogos } from '../data/profile';
 
 const Footer = () => {
   return (
-    <>
-        <div className='w-full mt-40 lg:mt-24 h-2 content-end'>
-            <div className='flex flex-row justify-center'>
-                <span className='content-center px-2 text-xs 2xl:text-sm'>This page is powered by:</span>
-                <img src={reactLogo} className='w-6 2xl:w-8 2xl:mx-2'/>
-                <img src={tailwindLogo} className='w-6 2xl:w-8 2xl:mx-2'/>
-            </div>    
-        </div>    
-    </>
-  )
-}
+    <footer className="site-footer">
+      <span>
+        © {new Date().getFullYear()} {profile.name}
+      </span>
+      <div className="footer-stack">
+        <span>Built with</span>
+        <img src={stackLogos.react} alt="React" />
+        <img src={stackLogos.tailwind} alt="Tailwind CSS" />
+      </div>
+    </footer>
+  );
+};
 
-export default Footer
+export default Footer;

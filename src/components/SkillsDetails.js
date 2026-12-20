@@ -1,56 +1,96 @@
-import React from 'react'
-import htmlLogo from '../images/icons/html-logo.png'
-import cssLogo from '../images/icons/css-logo.png'
-import jsLogo from '../images/icons/js-logo.png'
-import bootstrapLogo from '../images/icons/bootstrap-logo.png'
-import tailwindLogo from '../images/icons/tailwind-logo.png'
-import reactLogo from '../images/icons/react-logo.png'
-import jqueryLogo from '../images/icons/jquery-logo.png'
-import codeigniterLogo from '../images/icons/codeigniter-logo.png'
-import laravelLogo from '../images/icons/laravel-logo.png'
-import phpLogo from '../images/icons/php-logo.png'
-import restapiLogo from '../images/icons/restapi-logo.png'
-import twigLogo from '../images/icons/twig-logo.png'
-import mysqlLogo from '../images/icons/mysql-logo.png'
+import React, { useMemo, useState } from 'react';
+import { skillCategories, skills } from '../data/profile';
+import PageHeader from './PageHeader';
+import Reveal from './Reveal';
+
+const skillNotes = {
+  HTML: 'Semantic structure for accessible, well-organized pages.',
+  CSS: 'Layout, responsive design, and visual polish across screen sizes.',
+  Bootstrap: 'Used on earlier production systems for consistent UI components.',
+  Tailwind: 'Utility-first styling for faster interface work, including this portfolio.',
+  JavaScript: 'Interactive behavior and client-side logic for web applications.',
+  jQuery: 'DOM interactions used in maintained CodeIgniter projects.',
+  React: 'Component-based interfaces with reusable, maintainable structure.',
+  PHP: 'Server-side application logic for full-stack systems.',
+  CodeIgniter: 'MVC framework used to build and maintain production web apps.',
+  Laravel: 'Exploring a modern PHP framework for structured back-end work.',
+  Twig: 'Templating for cleaner server-rendered views.',
+  'RESTful API': 'Connecting front-end interfaces with back-end services.',
+  MySQL: 'Relational data modeling and queries for application storage.',
+};
 
 const SkillsDetails = () => {
-    const frontendList = [
-        { name: 'HTML', src: htmlLogo, value: 90, width: 'w-11/12', },
-        { name: 'CSS', src: cssLogo, value: 80, width: 'w-10/12', },
-        { name: 'Bootstrap', src: bootstrapLogo, value: 80, width: 'w-10/12', },
-        { name: 'Tailwind', src: tailwindLogo, value: 30, width: 'w-4/12', },
-        { name: 'Javasript', src: jsLogo, value: 70, width: 'w-9/12', },
-        { name: 'Jquery', src: jqueryLogo, value: 80, width: 'w-10/12', },
-        { name: 'React', src: reactLogo, value: 30, width: 'w-4/12', },
-        { name: 'PHP', src: phpLogo, value: 80, width: 'w-10/12', },
-        { name: 'Codeigniter', src: codeigniterLogo, value: 80, width: 'w-10/12', },
-        { name: 'Laravel', src: laravelLogo, value: 25, width: 'w-3/12', },
-        { name: 'Twig', src: twigLogo, value: 80, width: 'w-10/12', },
-        { name: 'RESTful-API', src: restapiLogo, value: 80, width: 'w-10/12', },
-        { name: 'MySQL', src: mysqlLogo, value: 80, width: 'w-10/12', },
-    ];
-  return (
-    <>
-        <div className='px-12 2xl:px-16 py-0 2xl:py-2 my-0 xl:my-0 2xl:my-4 h-2/3 lg:h-3/5 xl:h-4/6 2xl:h-4/6 overflow-y-scroll 2xl:overflow-y-auto 
-            [&::-webkit-scrollbar]:w-2 
-            [&::-webkit-scrollbar-track]:bg-gray-100 
-            [&::-webkit-scrollbar-thumb]:bg-active 
-            dark:[&::-webkit-scrollbar-track]:bg-neutral-700 
-            dark:[&::-webkit-scrollbar-thumb]:bg-active' >
-            <ul className='content-center'>
-                {frontendList.map(
-                    (item) => <li className='list-none float-left px-12 py-4 content-center'>
-                        <img src={item.src} className='w-24 pb-4'/>
-                        <div className='w-full bg-white rounded-full h-3 dark:bg-gray-700 mb-2'>
-                            <div className={'bg-active h-3 rounded-full '+item.width} ></div>
-                        </div>
-                        <center><span className='font-extrabold'>{item.value}%</span></center>
-                    </li> 
-                )}
-            </ul>
-        </div>
-    </>
-  )
-}
+  const [category, setCategory] = useState('All');
+  const [selected, setSelected] = useState(skills[0].name);
 
-export default SkillsDetails
+  const visibleSkills = useMemo(
+    () => (category === 'All' ? skills : skills.filter((item) => item.category === category)),
+    [category]
+  );
+
+  const activeSkill = skills.find((item) => item.name === selected) || visibleSkills[0];
+
+  return (
+    <section>
+      <Reveal>
+        <PageHeader
+          eyebrow="Skills"
+          title="Tools I use to ship work"
+          subtitle="Filter by area, then select a skill to see how I apply it."
+        />
+      </Reveal>
+
+      <div className="filter-row">
+        {skillCategories.map((item) => (
+          <button
+            key={item}
+            type="button"
+            className={`filter-btn ${category === item ? 'is-active' : ''}`}
+            onClick={() => {
+              setCategory(item);
+              const next = item === 'All' ? skills[0] : skills.find((skill) => skill.category === item);
+              if (next) setSelected(next.name);
+            }}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+
+      <div className="skill-grid">
+        {visibleSkills.map((item, index) => (
+          <Reveal key={item.name} delay={index * 40}>
+            <button
+              type="button"
+              className={`skill-card is-visible ${selected === item.name ? 'is-selected' : ''}`}
+              onClick={() => setSelected(item.name)}
+            >
+              <div className="skill-top">
+                <img src={item.src} alt="" />
+                <h3>{item.name}</h3>
+              </div>
+              <div className="skill-meta">
+                <span>{item.category}</span>
+                <span>{item.value}%</span>
+              </div>
+              <div className="skill-bar" aria-hidden="true">
+                <span style={{ '--level': `${item.value}%` }} />
+              </div>
+            </button>
+          </Reveal>
+        ))}
+      </div>
+
+      {activeSkill ? (
+        <div className="skill-detail">
+          <strong>{activeSkill.name}</strong>
+          <p style={{ margin: '8px 0 0', color: 'var(--muted)' }}>
+            {skillNotes[activeSkill.name]} Self-rated proficiency: {activeSkill.value}%.
+          </p>
+        </div>
+      ) : null}
+    </section>
+  );
+};
+
+export default SkillsDetails;

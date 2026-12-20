@@ -1,25 +1,29 @@
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom';
 import Home from './routes/Home';
 import About from './routes/About';
 import Skills from './routes/Skills';
 import Portfolio from './routes/Portfolio';
+import Contact from './routes/Contact';
+import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
-  const navList = ['home','about','skills','portfolio']
   return (
-    <>
-      <main>
-      <Routes>
-        <Route path="/" element={<Home list={navList} />} />
-        <Route path={ '/' + navList[1] } element={<About list={navList} />} />
-        <Route path={ '/' + navList[2] } element={<Skills list={navList} />} />
-        <Route path={ '/' + navList[3] } element={<Portfolio list={navList} />} />
-        {/* <Route path={ '/' + navList[4] } element={<Contact list={navList} />} /> */}
-      </Routes>
-      <Footer />
+    <div className="app-shell">
+      <ScrollToTop />
+      <Navbar />
+      <main className="app-main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/skills" element={<Skills />} />
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
       </main>
-    </>
+      <Footer />
+    </div>
   );
 }
 

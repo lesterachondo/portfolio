@@ -1,52 +1,76 @@
-import React from 'react'
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import logo from '../images/logo-transparent.png'
-import navigationToggle from '../images/icons/nav-toggle.png'
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import logo from '../images/logo-transparent.png';
+import { navItems, profile } from '../data/profile';
 
-const Navbar = ({list,activeKey}) => {
-  const active = list[activeKey];
-  const [toggle,setToggle] = useState(false);
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
+
   return (
-    <div className='flex px-4 py-4'>
-        {/* navigation-inline */}
-        <img 
-          src={logo} 
-          className="flex-none h-10 sm:h-12 md:h-14 lg:h-24 pointer-events-none" 
-          alt="logo" 
-        />
-        <div className='flex-1'>
-          <ul className='m-0 p-1.5 list-none float-right hidden lg:block'>
-            {list.map((item,key) => <li key={key} className='px-4 py-7 float-left cursor-pointer no-underline'>
-              <Link className={(item == active) ? 'text-active' : 'text-white hover:text-active'} to={(key == 0) ? '/' : '/'+item}>
-                <p className='font-semibold text-sm'>
-                  {item.replace(/\b[a-z]/g, (letter) => {
-                    return letter.toUpperCase();
-                  })}
-                </p>
-              </Link>
-            </li>)}
-          </ul>
-          {/* navigation-toggle */}
-          <img 
-            src={navigationToggle} 
-            className='h-10 mx-2.5 float-right block lg:hidden border-2 border-solid border-active rounded-lg' 
-            onClick={()=>{setToggle(!toggle)}} 
-          />
-        </div>
-        <ul className={(!toggle) ? 'hidden':'block lg:hidden absolute left-1/4 md:left-1/2 ml-16'} >
-          {list.map((item,key) => <li key={key} className='pl-5 pr-12 md:pr-20 py-2 bg-active cursor-pointer no-underline text-left'>
-            <Link className={(item == active) ? 'text-white' : 'text-black'} to={(key == 0) ? '/' : '/'+item}>
-              <p className='font-semibold text-sm'>
-                {item.replace(/\b[a-z]/g, (letter) => {
-                  return letter.toUpperCase();
-                })}
-              </p>
-            </Link>
-          </li>)}
-        </ul>
-    </div>
-  )
-}
+    <nav className={`site-nav ${scrolled || open ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+      <div className="nav-inner">
+        <Link to="/" className="brand" aria-label="Go to home">
+          <img src={logo} alt="Lester Achondo logo" />
+          <span className="brand-copy">
+            <strong>{profile.name}</strong>
+            <span>{profile.role}</span>
+          </span>
+        </Link>
 
-export default Navbar
+        <ul className="nav-links">
+          {navItems.map((item) => (
+            <li key={item.path}>
+              <NavLink to={item.path} end={item.path === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>
+                {item.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+
+        <Link to="/contact" className="nav-cta desktop-only">
+          Let's talk
+        </Link>
+
+        <button
+          type="button"
+          className={`menu-toggle ${open ? 'is-open' : ''}`}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span />
+        </button>
+      </div>
+
+      {open ? (
+        <div className="mobile-menu">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.path === '/'}
+              className={({ isActive }) => (isActive ? 'active' : '')}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </div>
+      ) : null}
+    </nav>
+  );
+};
+
+export default Navbar;

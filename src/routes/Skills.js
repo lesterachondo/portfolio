@@ -1,15 +1,8 @@
-import React from 'react'
-import Navbar from '../components/Navbar';
+import React from 'react';
 import SkillsDetails from '../components/SkillsDetails';
 
-const Skills = (props) => {
-    const activeKey = 2;
-    return (
-      <>
-          <Navbar list={props.list} activeKey={activeKey} />
-          <SkillsDetails />
-      </>
-    )
-}
+const Skills = () => {
+  return <SkillsDetails />;
+};
 
-export default Skills
+export default Skills;
